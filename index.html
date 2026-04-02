@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Spam Detector</title>
+</head>
+<body style="text-align:center; margin-top:50px;">
+  <h2>Spam Message Detector</h2>
+
+  <input type="text" id="msg" placeholder="Enter message" style="width:300px; padding:10px;">
+  <br><br>
+  <button onclick="checkSpam()">Check</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function checkSpam() {
+      let message = document.getElementById("msg").value;
+
+      fetch('/', {
+        method: 'POST',
+        body: message
+      })
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("result").innerText = data;
+      });
+    }
+  </script>
+</body>
+</html>
